@@ -1,0 +1,33 @@
+name: Automated API Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-microservices:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Docker Compose
+        run: docker compose up -d --build
+
+      - name: Wait for services
+        run: sleep 15
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      - name: Run Postman collection
+        run: newman run collection.json
+
+      - name: Stop Docker Compose
+        if: always()
+        run: docker compose down

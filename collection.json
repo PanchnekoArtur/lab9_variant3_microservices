@@ -1,0 +1,256 @@
+{
+  "info": {
+    "name": "Lab9 Variant 3 Microservices",
+    "_postman_id": "7b0f5092-8a5d-4da2-a357-variant3",
+    "description": "Postman collection for Lab 9, Variant 3: User Profile Service and Notification Service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "User Service Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains student_id 10\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.student_id).to.eql(10);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8010/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8010",
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get User Contact",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains student_id 10\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.student_id).to.eql(10);",
+              "});",
+              "pm.test(\"Response contains email\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.email).to.be.a('string');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8010/users/1001/contact",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8010",
+          "path": [
+            "users",
+            "1001",
+            "contact"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains student_id 10\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.student_id).to.eql(10);",
+              "});",
+              "pm.test(\"Response contains created user\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.user.id).to.be.a('number');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Ivan Petrenko\", \"email\": \"ivan@example.com\", \"phone\": \"+380991234567\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8010/users",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8010",
+          "path": [
+            "users"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Notification Service Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains student_id 10\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.student_id).to.eql(10);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9010/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9010",
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Send Alert",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains student_id 10\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.student_id).to.eql(10);",
+              "});",
+              "pm.test(\"Notification status is sent\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.notification.status).to.eql('sent');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"user_id\": 1001, \"message\": \"Ваше повідомлення успішно надіслано\"}"
+        },
+        "url": {
+          "raw": "http://localhost:9010/send-alert",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9010",
+          "path": [
+            "send-alert"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Notification History",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains student_id 10\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.student_id).to.eql(10);",
+              "});",
+              "pm.test(\"Response contains notifications list\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.notifications).to.be.an('array');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:9010/history",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9010",
+          "path": [
+            "history"
+          ]
+        }
+      }
+    }
+  ]
+}

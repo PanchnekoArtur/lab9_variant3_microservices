@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  user-service-10:
+    build: ./user_service
+    container_name: user-service-10
+    ports:
+      - "8010:8000"
+    environment:
+      - STUDENT_N=10
+    networks:
+      - lab9-network
+
+  notification-service-10:
+    build: ./notification_service
+    container_name: notification-service-10
+    ports:
+      - "9010:8000"
+    environment:
+      - STUDENT_N=10
+      - USER_SERVICE_URL=http://user-service-10:8000
+    depends_on:
+      - user-service-10
+    networks:
+      - lab9-network
+
+networks:
+  lab9-network:
+    driver: bridge
